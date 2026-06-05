@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA STUDIOS</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;scroll-behavior:smooth}
+body{background:#050505;color:white;padding-top:72px}
+header{position:fixed;width:100%;top:0;left:0;background:rgba(0,0,0,.95);padding:12px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0a84ff;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.logo{font-size:22px;font-weight:bold;color:#d4af37;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 15px rgba(10,132,255,.7)}
+.logo span{color:#0a84ff}
+nav{display:flex;align-items:center;gap:25px}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px;transition:.3s}
+nav a:hover{color:#d4af37}
+
+.hero{min-height:calc(100vh - 72px);display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:70px 20px 40px;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.90)),url('img/nexora_logo.jpeg');background-size:cover;background-position:center}
+.hero h1{font-size:60px;color:#0a84ff;text-shadow:0 0 20px #0a84ff}
+.hero h2{font-size:30px;margin-top:15px;color:#d4af37}
+.hero p{margin-top:25px;font-size:19px;max-width:750px;line-height:1.6}
+
+.boton{margin-top:25px;padding:16px 35px;background:#ffd700;color:black;text-decoration:none;border-radius:10px;font-weight:bold;font-size:17px;transition:.3s;display:inline-block;border:none;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,.45)}
+.boton:hover{transform:scale(1.05);background:#0a84ff;color:white;box-shadow:0 0 20px rgba(10,132,255,.7)}
+
+section{padding:90px 10%}
+.titulo{text-align:center;font-size:42px;margin-bottom:20px;color:#d4af37}
+.subtitulo{text-align:center;max-width:850px;margin:0 auto 50px;color:#ccc;line-height:1.7;font-size:18px}
+
+.cards,.review-grid,.stats,.proceso-grid,.porque-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card,.review,.mv,.stat,.proceso,.porque{background:#111;padding:30px;border-radius:15px;border:1px solid #222;transition:.3s}
+.card{cursor:pointer}
+.card:hover,.review:hover,.stat:hover,.proceso:hover,.porque:hover{transform:translateY(-10px);border-color:#0a84ff;box-shadow:0 0 25px rgba(10,132,255,.3)}
+.card h3,.review h3,.proceso h3,.porque h3{color:#0a84ff;margin-bottom:15px}
+.card p,.review p,.proceso p,.porque p{line-height:1.7;color:#ddd}
+
+.stats{margin-top:42px;width:100%;max-width:1000px}
+.stat{text-align:center;border-color:#d4af37;padding:24px}
+.stat h3{font-size:40px;color:#0a84ff}
+.stat p{color:#ddd;margin-top:8px}
+
+.portafolio{background:#070707}
+.gallery{display:flex;gap:25px;overflow-x:auto;scroll-behavior:smooth;padding:10px 5px 25px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.work-card{min-width:330px;background:#111;border:1px solid #222;border-radius:18px;overflow:hidden;transition:.3s;box-shadow:0 0 20px rgba(0,0,0,.45)}
+.work-card:hover{transform:translateY(-10px);border-color:#d4af37;box-shadow:0 0 28px rgba(212,175,55,.25)}
+.work-card img{width:100%;height:260px;object-fit:cover;display:block;transition:.4s;cursor:pointer}
+.work-card:hover img{transform:scale(1.05)}
+.work-info{padding:22px}
+.work-info h3{color:#0a84ff;margin-bottom:10px;font-size:21px}
+.work-info p{color:#ddd;line-height:1.6}
+.testimonio{margin-top:15px;color:#d4af37;font-style:italic;font-size:14px}
+.work-btn{display:inline-block;margin-top:15px;background:#0a84ff;color:white;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;border:none;cursor:pointer}
+.work-btn:hover{background:#d4af37;color:black}
+.slider-btns{text-align:center;margin-top:20px}
+.slider-btns button{background:#0a84ff;color:white;border:none;padding:13px 20px;margin:5px;border-radius:10px;font-weight:bold;cursor:pointer}
+.slider-btns button:hover{background:#d4af37;color:black}
+
+.porque,.proceso{text-align:center}
+.numero{font-size:42px;color:#d4af37;font-weight:bold;margin-bottom:10px}
+.testimonios,.mision-vision,.proceso-section{background:#080808}
+.stars{color:#d4af37;margin-bottom:12px}
+
+.formulario{max-width:700px;margin:35px auto 0;display:grid;gap:15px}
+.formulario input,.formulario textarea,.formulario select{width:100%;padding:16px;background:#111;border:1px solid #333;color:white;border-radius:10px;font-size:16px}
+.formulario textarea{min-height:130px;resize:vertical}
+
+.mv-contenedor{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.mv{border:1px solid #d4af37}
+.mv h3{color:#d4af37;font-size:28px;margin-bottom:15px}
+.mv p{line-height:1.8;color:#ddd}
+
+.contacto{text-align:center;background:#0c0c0c}
+.contacto h2{font-size:42px;margin-bottom:20px;color:#d4af37}
+.contacto p{font-size:20px;margin-bottom:10px}
+
+footer{background:black;text-align:center;padding:25px;border-top:1px solid #111}
+footer p{color:#999}
+
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;padding:15px 22px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px rgba(37,211,102,.5);z-index:2000;border:none;cursor:pointer}
+
+.modal{display:none;position:fixed;z-index:3000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.88);justify-content:center;align-items:center;padding:20px}
+.modal-content{background:#111;border:1px solid #d4af37;border-radius:18px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:35px;position:relative;box-shadow:0 0 35px rgba(212,175,55,.25)}
+.cerrar{position:absolute;top:15px;right:20px;font-size:30px;color:#d4af37;cursor:pointer}
+.modal-content h2{color:#0a84ff;margin-bottom:15px;font-size:32px}
+.modal-content p,.modal-content li{color:#ddd;line-height:1.7}
+.modal-content ul{margin:20px 0;padding-left:20px}
+
+.historial-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.historial-item{background:#0b0b0b;border:1px solid #222;padding:15px;border-radius:12px;color:#ddd}
+.historial-item span{color:#d4af37;font-weight:bold}
+
+.preview-img{width:100%;max-height:420px;object-fit:contain;border-radius:15px;margin:20px 0;border:1px solid #333;background:#000}
+
+@media(max-width:900px){
+body{padding-top:66px}
+header{padding:12px 5%}
+.logo{font-size:20px}
+nav{display:none}
+.hero{min-height:calc(100vh - 66px);padding-top:65px}
+.hero h1{font-size:42px}
+.hero h2{font-size:24px}
+.hero p{font-size:17px}
+section{padding:75px 6%}
+.titulo{font-size:32px}
+.work-card{min-width:280px}
+.work-card img{height:220px}
+.stat h3{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NE<span>X</span>ORA STUDIOS</div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#portafolio">Portafolio</a>
+<a href="#proceso">Proceso</a>
+<a href="#testimonios">Testimonios</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<section id="inicio" class="hero">
+<h1>NEXORA STUDIOS</h1>
+<h2>Creamos marcas que destacan</h2>
+<p>Diseño web, branding, contenido digital, automatización WhatsApp e inteligencia artificial para negocios que quieren verse profesionales, atraer clientes y crecer.</p>
+
+<button class="boton" onclick="abrirCotizacion('Cotización general')">Solicitar Cotización</button>
+
+<div class="stats">
+<div class="stat"><h3><span class="contador" data-numero="256">0</span>+</h3><p>Proyectos realizados</p></div>
+<div class="stat"><h3><span class="contador" data-numero="120">0</span>+</h3><p>Clientes atendidos</p></div>
+<div class="stat"><h3><span class="contador" data-numero="98">0</span>%</h3><p>Clientes satisfechos</p></div>
+<div class="stat"><h3>24/7</h3><p>Presencia digital</p></div>
+</div>
+</section>
+
+<section id="servicios">
+<h2 class="titulo">Servicios</h2>
+<p class="subtitulo">Haz clic en cada servicio para ver qué incluye y solicitar cotización.</p>
+
+<div class="cards">
+<div class="card" onclick="abrirModal('marca')"><h3>Diseño de Marca</h3><p>Logos, identidad visual y branding profesional.</p></div>
+<div class="card" onclick="abrirModal('whatsapp')"><h3>Automatización WhatsApp</h3><p>Bots inteligentes para ventas y atención.</p></div>
+<div class="card" onclick="abrirModal('web')"><h3>Páginas Web</h3><p>Sitios modernos para generar confianza.</p></div>
+<div class="card" onclick="abrirModal('reels')"><h3>Reels Comerciales</h3><p>Videos cortos para redes sociales.</p></div>
+<div class="card" onclick="abrirModal('invitaciones')"><h3>Invitaciones Digitales</h3><p>Invitaciones animadas y premium.</p></div>
+<div class="card" onclick="abrirModal('ia')"><h3>Inteligencia Artificial</h3><p>IA aplicada a negocios y procesos.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="titulo">¿Por qué elegir Nexora?</h2>
+<p class="subtitulo">Creamos soluciones visuales y digitales pensadas para vender, automatizar y mejorar la presencia de tu negocio.</p>
+
+<div class="porque-grid">
+<div class="porque"><h3>Diseño profesional</h3><p>Tu negocio se verá moderno, confiable y diferente.</p></div>
+<div class="porque"><h3>Atención rápida</h3><p>Procesos claros, comunicación directa y seguimiento.</p></div>
+<div class="porque"><h3>Automatización con IA</h3><p>Implementamos herramientas para ahorrar tiempo y captar clientes.</p></div>
+<div class="porque"><h3>Entrega puntual</h3><p>Trabajamos con tiempos definidos y enfoque profesional.</p></div>
+</div>
+</section>
+
+<section id="portafolio" class="portafolio">
+<h2 class="titulo">Trabajos que hablan por nosotros</h2>
+<p class="subtitulo">Muestra visual de proyectos, marcas y diseños creados con enfoque premium.</p>
+
+<div class="gallery" id="galeria">
+
+<div class="work-card"><img src="img/ric_urgentes.jpeg" onclick="abrirProyecto('RIC Urgentes','img/ric_urgentes.jpeg','Logo premium para trámites digitales urgentes.','Nos ayudaron a proyectar una imagen más profesional.')"><div class="work-info"><h3>RIC Urgentes</h3><p>Logo premium para trámites digitales urgentes.</p><p class="testimonio">“Nos ayudaron a proyectar una imagen más profesional.”</p><button class="work-btn" onclick="abrirCotizacion('Diseño similar a RIC Urgentes')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/cp_servicios.jpeg" onclick="abrirProyecto('C&P Servicios Digitales','img/cp_servicios.jpeg','Identidad visual moderna para servicios digitales.','El resultado final fue mejor de lo que imaginábamos.')"><div class="work-info"><h3>C&P Servicios Digitales</h3><p>Identidad visual moderna para servicios digitales.</p><p class="testimonio">“El resultado final fue mejor de lo que imaginábamos.”</p><button class="work-btn" onclick="abrirCotizacion('Diseño similar a C&P Servicios Digitales')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/ciber_papeleria.jpeg" onclick="abrirProyecto('Ciber y Papelería RIBE','img/ciber_papeleria.jpeg','Diseño comercial para papelería.','Nuestro negocio ahora se ve más moderno.')"><div class="work-info"><h3>Ciber y Papelería RIBE</h3><p>Diseño comercial para papelería.</p><p class="testimonio">“Nuestro negocio ahora se ve más moderno.”</p><button class="work-btn" onclick="abrirCotizacion('Diseño similar a Ciber y Papelería')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/abarrotes_16.jpeg" onclick="abrirProyecto('Abarrotes 16 de Septiembre','img/abarrotes_16.jpeg','Publicidad visual para tienda.','El diseño llamó la atención desde el primer día.')"><div class="work-info"><h3>Abarrotes 16 de Septiembre</h3><p>Publicidad visual para tienda.</p><p class="testimonio">“El diseño llamó la atención desde el primer día.”</p><button class="work-btn" onclick="abrirCotizacion('Publicidad para tienda o abarrotes')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/tramites_fer.jpeg" onclick="abrirProyecto('Trámites FER','img/tramites_fer.jpeg','Branding premium para trámites.','Transmite rapidez, confianza y profesionalismo.')"><div class="work-info"><h3>Trámites FER</h3><p>Branding premium para trámites.</p><p class="testimonio">“Transmite rapidez, confianza y profesionalismo.”</p><button class="work-btn" onclick="abrirCotizacion('Branding para trámites digitales')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/nexora_logo.jpeg" onclick="abrirProyecto('Nexora Studios','img/nexora_logo.jpeg','Identidad futurista para agencia digital.','Una imagen fuerte, moderna y lista para crecer.')"><div class="work-info"><h3>Nexora Studios</h3><p>Identidad futurista para agencia digital.</p><p class="testimonio">“Una imagen fuerte, moderna y lista para crecer.”</p><button class="work-btn" onclick="abrirCotizacion('Marca futurista estilo Nexora')">Quiero algo similar</button></div></div>
+
+<div class="work-card"><img src="img/mecanica_mauro.jpeg" onclick="abrirProyecto('Mecánica Mauro','img/mecanica_mauro.jpeg','Avatar/logo para negocio automotriz.','Refleja fuerza, confianza y estilo profesional.')"><div class="work-info"><h3>Mecánica Mauro</h3><p>Avatar/logo para negocio automotriz.</p><p class="testimonio">“Refleja fuerza, confianza y estilo profesional.”</p><button class="work-btn" onclick="abrirCotizacion('Avatar o logo profesional')">Quiero algo similar</button></div></div>
+
+</div>
+
+<div class="slider-btns">
+<button onclick="moverGaleria(-360)">← Anterior</button>
+<button onclick="moverGaleria(360)">Siguiente →</button>
+<button onclick="abrirHistorial()">Ver historial de 256 trabajos</button>
+</div>
+</section>
+
+<section id="proceso" class="proceso-section">
+<h2 class="titulo">Proceso de trabajo</h2>
+<p class="subtitulo">Así llevamos tu idea desde el primer mensaje hasta la entrega final.</p>
+
+<div class="proceso-grid">
+<div class="proceso"><div class="numero">1</div><h3>Cuéntanos tu idea</h3><p>Nos compartes qué necesita tu negocio.</p></div>
+<div class="proceso"><div class="numero">2</div><h3>Recibe propuesta</h3><p>Te damos una opción clara y profesional.</p></div>
+<div class="proceso"><div class="numero">3</div><h3>Diseñamos</h3><p>Trabajamos tu proyecto con enfoque visual y comercial.</p></div>
+<div class="proceso"><div class="numero">4</div><h3>Revisiones</h3><p>Ajustamos detalles para que quede como lo necesitas.</p></div>
+<div class="proceso"><div class="numero">5</div><h3>Entrega final</h3><p>Recibes tus archivos listos para usar.</p></div>
+</div>
+</section>
+
+<section id="testimonios" class="testimonios">
+<h2 class="titulo">Lo que opinan nuestros clientes</h2>
+<p class="subtitulo">Mensajes de agradecimiento recibidos por nuestros proyectos.</p>
+
+<div class="review-grid" id="contenedorTestimonios">
+<div class="review"><div class="stars">★★★★★</div><h3>RIC Urgentes</h3><p>“Necesitábamos una imagen profesional y Nexora Studios superó nuestras expectativas.”</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>Trámites FER</h3><p>“Excelente atención y gran calidad. Nuestro logo ahora transmite confianza.”</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>C&P Servicios Digitales</h3><p>“El resultado fue mejor de lo que imaginábamos. Muy recomendado.”</p></div>
+</div>
+
+<h2 class="titulo" style="margin-top:70px;">Deja tu mensaje de agradecimiento</h2>
+<p class="subtitulo">Tu mensaje se guardará en este navegador.</p>
+
+<form class="formulario" onsubmit="agregarTestimonio(event)">
+<input type="text" id="clienteTestimonio" placeholder="Nombre de tu negocio" required>
+<textarea id="mensajeTestimonio" placeholder="Escribe tu mensaje de agradecimiento" required></textarea>
+<button class="boton" type="submit">Publicar mensaje en la página</button>
+</form>
+</section>
+
+<section id="mision" class="mision-vision">
+<h2 class="titulo">Misión y Visión</h2>
+<div class="mv-contenedor">
+<div class="mv"><h3>Misión</h3><p>Ayudar a emprendedores y negocios a construir una presencia digital profesional mediante diseño, branding, contenido visual, automatización e inteligencia artificial.</p></div>
+<div class="mv"><h3>Visión</h3><p>Convertirnos en una agencia digital reconocida por transformar negocios tradicionales en marcas modernas, automatizadas y competitivas.</p></div>
+</div>
+</section>
+
+<section id="contacto" class="contacto">
+<h2>Contáctanos</h2>
+<p>📱 WhatsApp: 771 180 7912</p>
+<p>📍 Pachuca, Hidalgo</p>
+<p>🚀 Nexora Studios</p>
+<button class="boton" onclick="abrirCotizacion('Contacto desde sección final')">Escríbenos por WhatsApp</button>
+</section>
+
+<footer><p>© 2026 NEXORA STUDIOS | Diseño Web • Branding • IA • Automatización</p></footer>
+<button class="whatsapp" onclick="abrirCotizacion('WhatsApp flotante')">WhatsApp</button>
+
+<div class="modal" id="modalServicio">
+<div class="modal-content">
+<span class="cerrar" onclick="cerrarModal()">&times;</span>
+<h2 id="modalTitulo"></h2>
+<p id="modalDescripcion"></p>
+<ul id="modalLista"></ul>
+<button id="modalBoton" class="boton">Solicitar este servicio</button>
+</div>
+</div>
+
+<div class="modal" id="modalCotizacion">
+<div class="modal-content">
+<span class="cerrar" onclick="cerrarCotizacion()">&times;</span>
+<h2>Solicitar Cotización</h2>
+<p>Llena tus datos y se abrirá WhatsApp con tu solicitud lista.</p>
+
+<form class="formulario" onsubmit="enviarCotizacion(event)">
+<input type="text" id="cotNombre" placeholder="Tu nombre" required>
+<input type="text" id="cotNegocio" placeholder="Nombre de tu negocio" required>
+<select id="cotServicio" required>
+<option value="">Selecciona un servicio</option>
+<option>Diseño de Marca</option>
+<option>Automatización WhatsApp</option>
+<option>Página Web</option>
+<option>Reel Comercial</option>
+<option>Invitación Digital</option>
+<option>Inteligencia Artificial</option>
+<option>Paquete Completo</option>
+<option>Diseño similar a un proyecto del portafolio</option>
+</select>
+<textarea id="cotMensaje" placeholder="Mensaje opcional"></textarea>
+<button class="boton" type="submit">Enviar a WhatsApp</button>
+</form>
+</div>
+</div>
+
+<div class="modal" id="modalHistorial">
+<div class="modal-content">
+<span class="cerrar" onclick="cerrarHistorial()">&times;</span>
+<h2>Historial de trabajos</h2>
+<p>Registro visual de proyectos, conceptos y diseños desarrollados por Nexora Studios.</p>
+<div class="historial-lista" id="listaHistorial"></div>
+</div>
+</div>
+
+<div class="modal" id="modalProyecto">
+<div class="modal-content">
+<span class="cerrar" onclick="cerrarProyecto()">&times;</span>
+<h2 id="proyectoTitulo"></h2>
+<img id="proyectoImagen" class="preview-img">
+<p id="proyectoDescripcion"></p>
+<p class="testimonio" id="proyectoTestimonio"></p>
+<button class="boton" id="proyectoBoton">Cotizar algo similar</button>
+</div>
+</div>
+
+<script>
+function moverGaleria(cantidad){
+document.getElementById("galeria").scrollLeft += cantidad;
+}
+
+setInterval(()=>{
+const galeria=document.getElementById("galeria");
+if(galeria){
+galeria.scrollLeft += 1;
+if(galeria.scrollLeft + galeria.clientWidth >= galeria.scrollWidth){
+galeria.scrollLeft = 0;
+}
+}
+},40);
+
+function animarContadores(){
+document.querySelectorAll(".contador").forEach(contador=>{
+let objetivo=parseInt(contador.getAttribute("data-numero"));
+let valor=0;
+let velocidad=Math.ceil(objetivo/80);
+let intervalo=setInterval(()=>{
+valor+=velocidad;
+if(valor>=objetivo){
+valor=objetivo;
+clearInterval(intervalo);
+}
+contador.innerText=valor;
+},25);
+});
+}
+animarContadores();
+
+const servicios={
+marca:{titulo:"Diseño de Marca",descripcion:"Creamos una identidad visual profesional para que tu negocio se vea moderno y confiable.",items:["Logo profesional","Paleta de colores","Tipografía","Diseño para redes","Imagen premium"]},
+whatsapp:{titulo:"Automatización WhatsApp",descripcion:"Implementamos bots y flujos automáticos para responder clientes y mejorar ventas.",items:["Bot WhatsApp","Respuestas automáticas","Etiquetas","Asignación a ventas","Seguimiento"]},
+web:{titulo:"Páginas Web",descripcion:"Diseñamos sitios modernos, adaptables a celular y listos para generar confianza.",items:["Diseño responsive","Botón WhatsApp","Formulario","Portafolio","Secciones profesionales"]},
+reels:{titulo:"Reels Comerciales",descripcion:"Videos cortos de alto impacto para captar atención en redes sociales.",items:["Guion","Edición","Música","Formato vertical","CTA"]},
+invitaciones:{titulo:"Invitaciones Digitales",descripcion:"Invitaciones modernas y animadas para eventos especiales.",items:["Diseño personalizado","Música","Confirmación WhatsApp","Ubicación","Cuenta regresiva"]},
+ia:{titulo:"Inteligencia Artificial",descripcion:"Aplicamos IA para automatizar procesos, contenido y atención.",items:["Agentes IA","Automatización","Contenido","Flujos inteligentes","Optimización"]}
+};
+
+function abrirModal(tipo){
+const s=servicios[tipo];
+document.getElementById("modalTitulo").innerText=s.titulo;
+document.getElementById("modalDescripcion").innerText=s.descripcion;
+const lista=document.getElementById("modalLista");
+lista.innerHTML="";
+s.items.forEach(item=>{
+const li=document.createElement("li");
+li.innerText=item;
+lista.appendChild(li);
+});
+document.getElementById("modalBoton").onclick=function(){
+cerrarModal();
+abrirCotizacion(s.titulo);
+}
+document.getElementById("modalServicio").style.display="flex";
+}
+
+function cerrarModal(){
+document.getElementById("modalServicio").style.display="none";
+}
+
+function abrirCotizacion(servicio){
+document.getElementById("modalCotizacion").style.display="flex";
+const select=document.getElementById("cotServicio");
+if(servicio){
+for(let i=0;i<select.options.length;i++){
+if(select.options[i].text.toLowerCase().includes(servicio.toLowerCase())){
+select.selectedIndex=i;
+return;
+}
+}
+if(servicio.includes("similar")){
+select.value="Diseño similar a un proyecto del portafolio";
+}
+}
+}
+
+function cerrarCotizacion(){
+document.getElementById("modalCotizacion").style.display="none";
+}
+
+function enviarCotizacion(event){
+event.preventDefault();
+const nombre=document.getElementById("cotNombre").value;
+const negocio=document.getElementById("cotNegocio").value;
+const servicio=document.getElementById("cotServicio").value;
+const mensaje=document.getElementById("cotMensaje").value;
+
+const texto=`Hola Nexora Studios.
+
+Nombre: ${nombre}
+Negocio: ${negocio}
+Servicio: ${servicio}
+
+${mensaje}
+
+Me gustaría recibir una cotización.`;
+
+window.open("https://wa.me/527711807912?text="+encodeURIComponent(texto),"_blank");
+cerrarCotizacion();
+}
+
+function guardarTestimonios(){
+const testimonios=[];
+document.querySelectorAll("#contenedorTestimonios .review").forEach(r=>{
+testimonios.push(r.innerHTML);
+});
+localStorage.setItem("testimoniosNexora",JSON.stringify(testimonios));
+}
+
+function cargarTestimonios(){
+const guardados=JSON.parse(localStorage.getItem("testimoniosNexora"));
+if(guardados){
+const cont=document.getElementById("contenedorTestimonios");
+cont.innerHTML="";
+guardados.forEach(html=>{
+const div=document.createElement("div");
+div.className="review";
+div.innerHTML=html;
+cont.appendChild(div);
+});
+}
+}
+
+function agregarTestimonio(event){
+event.preventDefault();
+const cliente=document.getElementById("clienteTestimonio").value;
+const mensaje=document.getElementById("mensajeTestimonio").value;
+const cont=document.getElementById("contenedorTestimonios");
+
+const div=document.createElement("div");
+div.className="review";
+div.innerHTML=`<div class="stars">★★★★★</div><h3>${cliente}</h3><p>“${mensaje}”</p>`;
+cont.prepend(div);
+
+document.getElementById("clienteTestimonio").value="";
+document.getElementById("mensajeTestimonio").value="";
+guardarTestimonios();
+alert("Gracias. Tu mensaje fue agregado a la página.");
+}
+cargarTestimonios();
+
+function abrirHistorial(){
+const lista=document.getElementById("listaHistorial");
+lista.innerHTML="";
+const tipos=["Logo premium","Reel comercial","Branding","Página web","Invitación digital","Bot WhatsApp","Diseño para redes","Avatar de marca"];
+for(let i=1;i<=256;i++){
+const item=document.createElement("div");
+item.className="historial-item";
+item.innerHTML=`<span>Proyecto ${i}</span><br>${tipos[i%tipos.length]}<br>Nexora Studios`;
+lista.appendChild(item);
+}
+document.getElementById("modalHistorial").style.display="flex";
+}
+
+function cerrarHistorial(){
+document.getElementById("modalHistorial").style.display="none";
+}
+
+function abrirProyecto(titulo,img,descripcion,testimonio){
+document.getElementById("proyectoTitulo").innerText=titulo;
+document.getElementById("proyectoImagen").src=img;
+document.getElementById("proyectoDescripcion").innerText=descripcion;
+document.getElementById("proyectoTestimonio").innerText="“"+testimonio+"”";
+document.getElementById("proyectoBoton").onclick=function(){
+cerrarProyecto();
+abrirCotizacion("Diseño similar a "+titulo);
+}
+document.getElementById("modalProyecto").style.display="flex";
+}
+
+function cerrarProyecto(){
+document.getElementById("modalProyecto").style.display="none";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("modalServicio")) cerrarModal();
+if(e.target==document.getElementById("modalCotizacion")) cerrarCotizacion();
+if(e.target==document.getElementById("modalHistorial")) cerrarHistorial();
+if(e.target==document.getElementById("modalProyecto")) cerrarProyecto();
+}
+</script>
+
+</body>
+</html>
